@@ -104,8 +104,24 @@ final class AppModel {
     func unit(forExtra key: String) -> String { snapshot.extraUnits[key] ?? "" }
 
     func meals(on day: String) -> [LoggedMeal] {
-        snapshot.foodLog.filter { DayKey.string(from: $0.time) == day }.sorted { $0.time < $1.time }
+        (isDemo ? demoMeals : snapshot.foodLog).filter { DayKey.string(from: $0.time) == day }.sorted { $0.time < $1.time }
     }
+
+    /// Demo mode: today's sample meals, built from the real food database so the numbers are genuine.
+    @ObservationIgnored private lazy var demoMeals: [LoggedMeal] = {
+        guard let db = foodDB, let midnight = DayKey.date(from: DayKey.today()) else { return [] }
+        func item(_ q: String, _ amount: String) -> LoggedItem? {
+            db.search(q).first.map { f in LoggedItem(food: f, amount: amount, grams: PortionParser.grams(of: f, amount: amount).grams) }
+        }
+        let plan: [(Double, String, [(String, String)])] = [
+            (8.2, "2 eggs, sourdough toast and an oat latte", [("egg scrambled", "2 large"), ("bread sourdough toasted", "1 slice"), ("latte", "12 fl oz")]),
+            (12.5, "chicken grain bowl with rice and avocado", [("chicken breast grilled", "150 g"), ("rice white cooked", "1 cup"), ("avocado raw", "half")]),
+            (15.4, "greek yogurt with berries", [("yogurt greek plain", "1 cup"), ("blueberries raw", "half cup")]),
+        ]
+        return plan.map { h, text, items in
+            LoggedMeal(time: midnight.addingTimeInterval(h * 3600), text: text, items: items.compactMap { item($0.0, $0.1) }, source: .text)
+        }
+    }()
 
     /// Meals logged most often, newest first among ties, for one-tap repeats.
     var recentMeals: [LoggedMeal] {
