@@ -22,7 +22,16 @@
         "https://raw.githubusercontent.com/deveshagarwal/doop/main/docs/assets/3-fuel.png",
         "https://raw.githubusercontent.com/deveshagarwal/doop/main/docs/assets/5-what-moves-you.png"
       ],
-      "versions": [],
+      "versions": [
+        {
+          "version": "0.3.0",
+          "date": "2026-12-01",
+          "size": 1938111,
+          "downloadURL": "https://github.com/deveshagarwal/doop/releases/download/v0.3.0/DOOP-v0.3.0.ipa",
+          "minOSVersion": "26.0",
+          "localizedDescription": "DOOP 0.3.0. See the release notes on GitHub."
+        }
+      ],
       "appPermissions": {
         "entitlements": [
           "com.apple.developer.healthkit",
