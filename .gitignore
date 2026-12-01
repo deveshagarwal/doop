@@ -6,3 +6,4 @@ DerivedData/
 .build/
 Validation/data/
 Validation/.build/
+build/

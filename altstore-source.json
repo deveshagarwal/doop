@@ -1,0 +1,42 @@
+{
+  "name": "DOOP",
+  "identifier": "com.dagarwal.doop.source",
+  "subtitle": "Recovery, strain, sleep and food. On your phone.",
+  "description": "A personal recovery, strain, sleep and food app for any device that writes to Apple Health. Everything runs on the phone. Unofficial parody name, not affiliated with WHOOP.",
+  "iconURL": "https://raw.githubusercontent.com/deveshagarwal/doop/main/docs/assets/icon.png",
+  "website": "https://deveshagarwal.github.io/doop/",
+  "tintColor": "FFB36B",
+  "apps": [
+    {
+      "name": "DOOP",
+      "bundleIdentifier": "com.dagarwal.doop",
+      "developerName": "Devesh Agarwal",
+      "subtitle": "Recovery, strain, sleep and food, on-device.",
+      "localizedDescription": "Recovery, strain and sleep scores against your own baselines, an illness watch, training load, a gait-based injury watch, food logging from one typed sentence, and a calorie target that learns your real burn. Reads Apple Health (Fitbit via Google Health, WHOOP, Oura, Apple Watch, smart scales). No servers, no accounts, no cloud AI. Not a medical device. Unofficial parody name, not affiliated with WHOOP.",
+      "iconURL": "https://raw.githubusercontent.com/deveshagarwal/doop/main/docs/assets/icon.png",
+      "tintColor": "FFB36B",
+      "category": "lifestyle",
+      "screenshots": [
+        "https://raw.githubusercontent.com/deveshagarwal/doop/main/docs/assets/1-today.png",
+        "https://raw.githubusercontent.com/deveshagarwal/doop/main/docs/assets/2-sleep.png",
+        "https://raw.githubusercontent.com/deveshagarwal/doop/main/docs/assets/3-fuel.png",
+        "https://raw.githubusercontent.com/deveshagarwal/doop/main/docs/assets/5-what-moves-you.png"
+      ],
+      "versions": [],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.background-delivery",
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSHealthShareUsageDescription": "DOOP reads the sleep, heart rate, workouts, vitals, weight and nutrition your devices and apps save to Apple Health, to score your recovery, strain and sleep on this phone. Nothing leaves your phone.",
+          "NSHealthUpdateUsageDescription": "DOOP saves the meals you log (calories, protein, carbs, fat, fiber, sugar, sodium and caffeine) to Apple Health so your other apps can use them.",
+          "NSCalendarsFullAccessUsageDescription": "DOOP notices late meetings and packed days so it can see how they affect your sleep and recovery. Nothing leaves your phone.",
+          "NSLocationWhenInUseUsageDescription": "DOOP uses your approximate location once a day to look up overnight temperature, so it can spot hot nights that disturb sleep."
+        }
+      }
+    }
+  ],
+  "news": []
+}
